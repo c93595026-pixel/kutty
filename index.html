@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>EstateCRM Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+/* ====== BASIC THEME ====== */
+*{box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;background:#f3f4f6;color:#111827}
+button{cursor:pointer;border:none;outline:none}
+a{text-decoration:none;color:inherit}
+:root{
+ --primary:#2563eb;--primary-dark:#1d4ed8;--bg:#f3f4f6;
+ --card:#ffffff;--muted:#6b7280;--border:#e5e7eb;
+}
+/* ====== LOGIN ====== */
+.auth-shell{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top,#dbeafe,#e5e7eb)}
+.auth-card{width:100%;max-width:420px;border-radius:22px;background:#fff;box-shadow:0 18px 40px rgba(15,23,42,.2);overflow:hidden}
+.auth-header{padding:28px 30px 18px;text-align:center;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff}
+.auth-logo{width:56px;height:56px;border-radius:999px;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:24px}
+.auth-title{font-size:20px;font-weight:700}
+.auth-sub{font-size:12px;opacity:.85}
+.auth-tabs{display:flex;background:#f9fafb;border-bottom:1px solid #e5e7eb}
+.auth-tab{flex:1;padding:9px 0;font-size:13px;font-weight:500;color:#6b7280;border-bottom:2px solid transparent;background:transparent}
+.auth-tab.active{color:var(--primary);border-bottom-color:var(--primary);background:#eef2ff}
+.auth-body{padding:20px 24px}
+.form-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin-bottom:3px}
+.input-wrap{position:relative}
+.input{width:100%;padding:9px 10px 9px 30px;border-radius:10px;border:1px solid #d1d5db;background:#f9fafb;font-size:14px}
+.input:focus{border-color:var(--primary);background:#fff;outline:none;box-shadow:0 0 0 1px rgba(37,99,235,.12)}
+.input-ico{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:13px;color:#9ca3af}
+.btn-main{width:100%;margin-top:8px;padding:10px 0;border-radius:999px;background:var(--primary);color:#fff;font-weight:600;font-size:14px;box-shadow:0 12px 22px rgba(37,99,235,.35)}
+.hint{text-align:center;color:var(--muted);font-size:11px;margin-top:8px}
+.auth-foot{padding:10px 14px 14px;font-size:11px;color:#9ca3af;text-align:center;border-top:1px solid #f3f4f6}
+
+/* ====== APP LAYOUT ====== */
+.app{display:none;min-height:100vh;background:var(--bg)}
+.sidebar{width:230px;background:#020617;color:#e5e7eb;display:flex;flex-direction:column;padding:16px 12px}
+.brand{font-weight:700;font-size:14px;letter-spacing:.12em}
+.brand-sub{font-size:11px;color:#6b7280;margin-top:2px}
+.side-user{margin:12px 4px 10px;padding:8px 10px;border-radius:12px;background:linear-gradient(135deg,rgba(37,99,235,.2),transparent)}
+.side-user-name{font-size:14px;font-weight:600}
+.side-user-role{font-size:11px;color:#9ca3af}
+.nav-title{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#4b5563;margin:10px 6px 4px}
+.nav-item{padding:8px 10px;font-size:13px;border-radius:10px;color:#9ca3af;margin:1px 2px}
+.nav-item:hover,.nav-item.active{background:rgba(37,99,235,.2);color:#e5e7eb}
+.side-footer{margin-top:auto;padding-top:10px}
+.btn-logout{width:100%;padding:8px 0;border-radius:999px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.5);color:#fecaca;font-size:12px}
+.main{flex:1;padding:16px 16px 24px;display:flex;flex-direction:column;gap:12px}
+.app{display:flex}
+.app section{display:none}
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.page-title{font-size:18px;font-weight:600}
+.page-sub{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:6px}
+.card{background:var(--card);border-radius:14px;border:1px solid var(--border);padding:8px 10px;display:flex;justify-content:space-between;align-items:center}
+.card-label{font-size:12px;color:var(--muted)}
+.card-val{font-weight:700;font-size:18px}
+
+/* PANELS / TABLES */
+.panel{background:var(--card);border-radius:14px;border:1px solid var(--border);padding:10px 12px;margin-top:6px}
+.panel-title{font-size:14px;font-weight:600;margin-bottom:4px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:6px 7px;border-bottom:1px solid #e5e7eb;white-space:nowrap}
+th{font-size:11px;color:var(--muted);text-align:left}
+tr:nth-child(even) td{background:#fafafa}
+.btn-sm{font-size:11px;border-radius:999px;border:1px solid var(--border);padding:3px 8px;background:#f9fafb}
+.btn-del{background:#fee2e2;border-color:#fecaca;color:#b91c1c}
+select,input[type=date]{font-size:12px;padding:4px 6px;border-radius:999px;border:1px solid var(--border);background:#f9fafb}
+
+/* BADGES */
+.tag{border-radius:999px;padding:2px 6px;font-size:10px}
+.tag.caller{background:#dbeafe;color:#1d4ed8}
+.tag.editor{background:#dcfce7;color:#15803d}
+.tag.owner{background:#fef3c7;color:#b45309}
+.dot{display:inline-block;width:8px;height:8px;border-radius:999px;margin-right:3px}
+
+/* EMPLOYEE WORK TOGGLE */
+.work-toggle{border-radius:999px;border:1px solid var(--border);padding:5px 10px;font-size:12px;background:#f9fafb;display:flex;align-items:center;gap:6px}
+.work-toggle .circle{width:10px;height:10px;border-radius:999px;background:#f97316}
+.work-toggle.active .circle{background:#22c55e}
+
+/* TOAST */
+.toast{position:fixed;right:12px;bottom:12px;background:#111827;color:#f9fafb;font-size:12px;padding:8px 12px;border-radius:8px;opacity:0;transform:translateY(10px);pointer-events:none;transition:all .15s;z-index:50}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.app{flex-direction:column}.sidebar{width:100%;flex-direction:row;overflow-x:auto}.brand,.brand-sub,.side-user{margin:0 6px 0 0}}
+@media(max-width:600px){
+  .page-head{
+    align-items:flex-start;
+    gap:6px;
+  }
+  .table-wrap{
+    -webkit-overflow-scrolling:touch;
+  }
+  .cards{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:900px){
+  .app{flex-direction:column}
+  .sidebar{width:100%;flex-direction:row;overflow-x:auto}
+  .brand,.brand-sub{display:none}  /* removed .side-footer */
+  .side-user{margin:0 6px 0 0}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== LOGIN VIEW ========== -->
+<div id="auth" class="auth-shell">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">🏙️</div>
+      <div class="auth-title">EstateCRM Pro</div>
+      <div id="authSub" class="auth-sub">Employee Portal</div>
+    </div>
+    <div class="auth-tabs">
+      <button id="tabEmp" class="auth-tab active" type="button">Employee Login</button>
+      <button id="tabAdmin" class="auth-tab" type="button">Admin Login</button>
+    </div>
+    <div class="auth-body">
+      <!-- EMPLOYEE LOGIN -->
+      <form id="empLoginForm">
+        <label class="form-label">Employee ID</label>
+        <div class="input-wrap">
+          <span class="input-ico">👤</span>
+          <input id="empLoginId" class="input" required />
+        </div>
+        <label class="form-label" style="margin-top:8px">Password</label>
+        <div class="input-wrap">
+          <span class="input-ico">🔒</span>
+          <input id="empLoginPass" type="password" class="input" required />
+        </div>
+        <button class="btn-main" type="submit">Login to Dashboard</button>
+        <div class="hint">Ask admin if you forgot your ID.</div>
+      </form>
+
+      <!-- ADMIN LOGIN -->
+      <form id="adminLoginForm" style="display:none">
+        <label class="form-label">Admin Username</label>
+        <div class="input-wrap">
+          <span class="input-ico">👑</span>
+          <input id="adminId" class="input" placeholder="admin" required />
+        </div>
+        <label class="form-label" style="margin-top:8px">Password</label>
+        <div class="input-wrap">
+          <span class="input-ico">🔒</span>
+          <input id="adminPass" type="password" class="input" placeholder="12345" required />
+        </div>
+        <button class="btn-main" type="submit">Access Admin Panel</button>
+        <div class="hint">Default: admin / 12345</div>
+      </form>
+    </div>
+    <div class="auth-foot">Authorized personnel only.</div>
+  </div>
+</div>
+
+<!-- ========== APP VIEW ========== -->
+<div id="app" class="app">
+  <aside class="sidebar">
+    <div>
+      <div class="brand">ESTATECRM</div>
+      <div class="brand-sub">Real Estate CRM</div>
+      <div class="side-user">
+        <div id="sideName" class="side-user-name">Admin</div>
+        <div id="sideRole" class="side-user-role">ADMIN</div>
+      </div>
+      <div class="nav-title">Menu</div>
+<div class="nav-item" data-page="dash" id="navDash">📊 Dashboard</div>
+<div class="nav-item admin-only" data-page="emp" id="navEmp">👥 Employees</div>
+<div class="nav-item admin-only" data-page="daily" id="navDaily">📆 Daily Summary</div>
+<div class="nav-item admin-only" data-page="bulk" id="navBulk">⬆️ Bulk Upload</div>
+<div class="nav-item admin-only" data-page="assign" id="navAssign">📦 Assign Data</div>
+<div class="nav-item admin-only" data-page="all" id="navAll">📁 All Data</div>
+<div class="nav-item emp-only" data-page="my" id="navMy" style="display:none">📞 My Calling Data</div>
+    </div>
+    <div class="side-footer">
+      <button id="btnLogout" class="btn-logout">Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- DASHBOARD -->
+    <section id="page-dash">
+      <div class="page-head">
+        <div>
+          <div id="dashTitle" class="page-title">Admin Dashboard</div>
+          <div id="dashSub" class="page-sub">Overview of all leads.</div>
+        </div>
+        <div class="admin-only" id="dashFilters">
+          <select id="dashEmpFilter">
+            <option value="">All Employees</option>
+          </select>
+        </div>
+      </div>
+      <div id="dashCards" class="cards"></div>
+    </section>
+
+    <!-- EMPLOYEE MANAGEMENT -->
+    <section id="page-emp" style="display:none">
+      <div class="page-head">
+        <div>
+          <div class="page-title">Employee Management</div>
+          <div class="page-sub">Create / edit employees</div>
+        </div>
+        <button id="btnNewEmp" class="btn-sm">+ Add Employee</button>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Employees</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>ID</th><th>Name</th><th>Designation</th><th>Phone</th><th>Email</th><th>Password</th><th>Work</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="empTable"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:8px">
+        <div id="empFormTitle" class="panel-title">Create Employee</div>
+        <form id="empForm">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">
+            <div>
+              <label class="form-label">Name</label>
+              <input id="fName" class="input" required />
+            </div>
+            <div>
+              <label class="form-label">Number</label>
+              <input id="fPhone" class="input" required />
+            </div>
+            <div>
+              <label class="form-label">Gmail ID</label>
+              <input id="fEmail" type="email" class="input" required />
+            </div>
+            <div>
+              <label class="form-label">Address</label>
+              <input id="fAddr" class="input" />
+            </div>
+            <div>
+              <label class="form-label">Designation</label>
+              <select id="fDesig" class="input" required>
+                <option value="">Select</option>
+                <option>Caller</option><option>Editor</option><option>Owner</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Password</label>
+              <input id="fPass" class="input" required />
+            </div>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:6px">
+            <button class="btn-sm" style="background:var(--primary);color:#fff" type="submit">Save</button>
+            <button id="btnClearEmp" class="btn-sm" type="button">Clear</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ASSIGN DATA -->
+    <section id="page-assign" style="display:none">
+      <div class="page-head">
+        <div>
+          <div class="page-title">Assign Data</div>
+          <div class="page-sub">Assign leads to employees</div>
+        </div>
+        <button id="btnAddLead" class="btn-sm">+ Add Lead</button>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Leads</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;font-size:12px">
+          <div>
+            <span>Employee:</span>
+            <select id="assignEmpFilter">
+              <option value="">All</option>
+            </select>
+          </div>
+          <div>
+            <span>Status:</span>
+            <select id="assignStatusFilter">
+              <option value="">All</option>
+              <option value="Connected">Connected</option>
+              <option value="Interested">Interested</option>
+              <option value="Not-Interested">Not-Interested</option>
+              <option value="Call Back">Call Back</option>
+              <option value="Not Connected">Not Connected</option>
+              <option value="Invalid">Invalid</option>
+            </select>
+          </div>
+          <div>
+            <span>Search:</span>
+            <input id="assignSearch" type="text" placeholder="Name / Number / Location" style="font-size:12px;padding:4px 6px;border-radius:999px;border:1px solid #e5e7eb;background:#f9fafb" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Name</th><th>Number</th><th>Location</th><th>Assigned To</th><th>Status</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="leadTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL DATA -->
+    <section id="page-all" style="display:none">
+      <div class="page-head">
+        <div>
+          <div class="page-title">All Data</div>
+          <div class="page-sub">All leads & feedback</div>
+        </div>
+        <button id="btnDownloadFeedback" class="btn-sm">⬇️ Download Feedback Data</button>
+      </div>
+      <div class="panel">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;font-size:12px">
+          <div>
+            <span>Employee:</span>
+            <select id="allEmpFilter">
+              <option value="">All</option>
+            </select>
+          </div>
+          <div>
+            <span>Status:</span>
+            <select id="allStatusFilter">
+              <option value="">All</option>
+              <option value="Connected">Connected</option>
+              <option value="Interested">Interested</option>
+              <option value="Not-Interested">Not-Interested</option>
+              <option value="Call Back">Call Back</option>
+              <option value="Not Connected">Not Connected</option>
+              <option value="Invalid">Invalid</option>
+            </select>
+          </div>
+          <div>
+            <span>Search:</span>
+            <input id="allSearch" type="text" placeholder="Name / Number / Location" style="font-size:12px;padding:4px 6px;border-radius:999px;border:1px solid #e5e7eb;background:#f9fafb" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Customer</th><th>Number</th><th>Location</th><th>Assigned</th><th>Status</th><th>Feedback</th>
+            </tr></thead>
+            <tbody id="allTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+        <!-- DAILY SUMMARY (ADMIN) -->
+    <section id="page-daily" style="display:none">
+      <div class="page-head">
+        <div>
+          <div class="page-title">Daily Summary</div>
+          <div class="page-sub">Per-day upload, assignment and calling activity</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:12px">
+          <span>Date:</span>
+          <input id="dailyDate" type="date" />
+        </div>
+      </div>
+      <div class="cards" id="dailyCards"></div>
+      <div class="panel" style="margin-top:8px">
+        <div class="panel-title">Leads for Selected Date</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Number</th>
+                <th>Location</th>
+                <th>Source</th>
+                <th>Assigned To</th>
+                <th>Status</th>
+                <th>Created At</th>
+              </tr>
+            </thead>
+            <tbody id="dailyTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BULK UPLOAD -->
+    <section id="page-bulk" style="display:none">
+      <div class="page-head">
+        <div>
+          <div class="page-title">Bulk Upload Leads</div>
+          <div class="page-sub">Upload CSV exported from Excel (Name, Number, Location)</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:12px">
+          <button id="btnDownloadTemplate" class="btn-sm">⬇️ Download CSV Template</button>
+          <span style="color:#6b7280">Required columns: Name, Number, Location</span>
+        </div>
+        <div style="border-radius:14px;border:2px dashed #d1d5db;padding:20px 16px;text-align:center;background:#f9fafb">
+          <div style="font-size:32px;margin-bottom:6px">📤</div>
+          <div style="font-weight:500">Select CSV file</div>
+          <div style="font-size:12px;color:#6b7280">Supported: .csv (UTF-8)</div>
+          <input id="bulkFile" type="file" accept=".csv" style="margin-top:14px" />
+          <div style="margin-top:14px">
+            <button id="btnUploadCsv" class="btn-sm" style="background:var(--primary);color:#fff">Upload</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMPLOYEE MY DATA -->
+    <section id="page-my" style="display:none">
+      <div class="page-head">
+        <div>
+          <div class="page-title">My Calling Data</div>
+          <div class="page-sub">Assigned leads, feedback & status</div>
+        </div>
+        <button id="btnWork" class="work-toggle" type="button">
+          <span class="circle"></span><span id="workLabel">On Leave</span>
+        </button>
+      </div>
+      <div id="myCards" class="cards"></div>
+      <div class="panel">
+        <div class="panel-title">Leads</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Customer</th><th>Number</th><th>Location</th><th>Call</th><th>WhatsApp</th><th>Status</th><th>Feedback</th>
+            </tr></thead>
+            <tbody id="myTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* ===== STORAGE & HELPERS ===== */
+const KEY="estatecrm-demo";
+let db=load();
+function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):{employees:[],leads:[],workStatus:{}}}catch{return{employees:[],leads:[],workStatus:{}}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+let currentUser=null; // {type:'admin'} or {type:'emp',id}
+
+/* ===== LOGIN SWITCH ===== */
+const tabEmp=document.getElementById("tabEmp");
+const tabAdmin=document.getElementById("tabAdmin");
+const empForm=document.getElementById("empLoginForm");
+const adminForm=document.getElementById("adminLoginForm");
+tabEmp.onclick=()=>{tabEmp.classList.add("active");tabAdmin.classList.remove("active");empForm.style.display="block";adminForm.style.display="none";document.getElementById("authSub").textContent="Employee Portal";}
+tabAdmin.onclick=()=>{tabAdmin.classList.add("active");tabEmp.classList.remove("active");empForm.style.display="none";adminForm.style.display="block";document.getElementById("authSub").textContent="Administration Console";}
+
+/* ADMIN LOGIN */
+adminForm.onsubmit=e=>{
+ e.preventDefault();
+ if(document.getElementById("adminId").value==="admin"&&document.getElementById("adminPass").value==="12345"){
+  currentUser={type:"admin"};
+  enterApp();
+ }else toast("Wrong admin credentials");
+};
+
+/* EMP LOGIN */
+empForm.onsubmit=e=>{
+ e.preventDefault();
+ const id=document.getElementById("empLoginId").value.trim();
+ const p=document.getElementById("empLoginPass").value;
+ const emp=db.employees.find(x=>x.id===id&&x.password===p);
+ if(!emp){toast("Invalid ID / password");return;}
+ currentUser={type:"emp",id:emp.id};
+ enterApp();
+};
+
+/* ===== ENTER APP ===== */
+function enterApp(){
+ document.getElementById("auth").style.display="none";
+ document.getElementById("app").style.display="flex";
+ document.getElementById("sideName").textContent=currentUser.type==="admin"?"Administrator":(db.employees.find(e=>e.id===currentUser.id)?.name||"Employee");
+ document.getElementById("sideRole").textContent=currentUser.type==="admin"?"ADMIN":"EMPLOYEE";
+ document.querySelectorAll(".admin-only").forEach(el=>el.style.display=currentUser.type==="admin"?"":"none");
+ document.querySelectorAll(".emp-only").forEach(el=>el.style.display=currentUser.type==="emp"?"":"none");
+ if(currentUser.type==="admin"){
+   document.getElementById("dashTitle").textContent="Admin Dashboard";
+   document.getElementById("dashSub").textContent="Overview of all employees and leads.";
+ }else{
+   document.getElementById("dashTitle").textContent="Employee Dashboard";
+   document.getElementById("dashSub").textContent="Your personal performance overview.";
+ }
+ activatePage("dash");
+}
+document.getElementById("btnLogout").onclick=()=>{currentUser=null;document.getElementById("app").style.display="none";document.getElementById("auth").style.display="flex";};
+
+/* ===== NAVIGATION ===== */
+/* ===== NAVIGATION ===== */
+["navDash","navEmp","navDaily","navBulk","navAssign","navAll","navMy"].forEach(id=>{
+ const el=document.getElementById(id);if(!el)return;
+ el.onclick=()=>activatePage(el.dataset.page);
+});
+function activatePage(p){
+ document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.page===p));
+ document.querySelectorAll("main section").forEach(s=>s.style.display=s.id==="page-"+p?"block":"none");
+ refresh();
+}
+
+/* ===== UTILITIES ===== */
+function nextEmpId(){let max=0;db.employees.forEach(e=>{const n=parseInt(e.id?.replace("EMP","")||"0");if(!isNaN(n)&&n>max)max=n;});return"EMP"+String(max+1).padStart(3,"0");}
+const STAT=["Total","Connected","Interested","Not-Interested","Call Back","Not Connected","Invalid"];
+function statusCounts(list){const c={};STAT.forEach(s=>c[s]=0);list.forEach(l=>{if(c[l.status]!=null)c[l.status]++;});c.Total=list.length;return c;}
+
+/* ===== DASHBOARD ===== */
+document.getElementById("dashEmpFilter").onchange=refresh;
+function renderDash(){
+ const filter=document.getElementById("dashEmpFilter").value;
+ let leads=db.leads;
+ if(currentUser.type==="emp")leads=leads.filter(l=>l.assignedTo===currentUser.id);
+ if(currentUser.type==="admin"&&filter)leads=leads.filter(l=>l.assignedTo===filter);
+ const counts=statusCounts(leads);
+ const c=document.getElementById("dashCards");c.innerHTML="";
+ [["Total Leads","Total"],["Connected","Connected"],["Interested","Interested"],["Not Interested","Not-Interested"],["Call Back","Call Back"],["Not Connected","Not Connected"],["Invalid","Invalid"]]
+ .forEach(([label,key])=>{
+  const d=document.createElement("div");d.className="card";
+  d.innerHTML=`<div><div class="card-label">${label}</div><div class="card-val">${counts[key]||0}</div></div>`;
+  c.appendChild(d);
+ });
+}
+
+/* ===== EMPLOYEE DROPDOWNS ===== */
+function refreshEmpDropdowns(){
+ const dashSel=document.getElementById("dashEmpFilter");
+ const assignSel=document.getElementById("assignEmpFilter");
+ const allSel=document.getElementById("allEmpFilter");
+
+ if(dashSel){
+  dashSel.innerHTML='<option value="">All Employees</option>';
+ }
+ if(assignSel){
+  assignSel.innerHTML='<option value="">All</option>';
+ }
+ if(allSel){
+  allSel.innerHTML='<option value="">All</option>';
+ }
+
+ db.employees.forEach(e=>{
+  const label=`${e.id} - ${e.name}`;
+  if(dashSel){const o=document.createElement("option");o.value=e.id;o.textContent=label;dashSel.appendChild(o);}
+  if(assignSel){const o=document.createElement("option");o.value=e.id;o.textContent=label;assignSel.appendChild(o);}
+  if(allSel){const o=document.createElement("option");o.value=e.id;o.textContent=label;allSel.appendChild(o);}
+ });
+}
+
+/* ===== EMPLOYEE MANAGEMENT ===== */
+let editEmpId=null;
+document.getElementById("btnNewEmp").onclick=()=>{editEmpId=null;document.getElementById("empForm").reset();document.getElementById("empFormTitle").textContent="Create Employee";}
+document.getElementById("btnClearEmp").onclick=()=>{editEmpId=null;document.getElementById("empForm").reset();document.getElementById("empFormTitle").textContent="Create Employee";}
+document.getElementById("empForm").onsubmit=e=>{
+ e.preventDefault();
+ const name=fName.value.trim(), phone=fPhone.value.trim(), email=fEmail.value.trim(), addr=fAddr.value.trim(), des=fDesig.value, pass=fPass.value.trim();
+ if(!name||!phone||!email||!des||!pass){toast("Fill all required fields");return;}
+ if(editEmpId){
+   const emp=db.employees.find(x=>x.id===editEmpId);if(!emp)return;
+   Object.assign(emp,{name,phone,email,address:addr,designation:des,password:pass});
+   toast("Employee updated");
+ }else{
+   const id=nextEmpId();
+   db.employees.push({id,name,phone,email,address:addr,designation:des,password:pass});
+   toast("Employee created: "+id);
+ }
+ save();editEmpId=null;document.getElementById("empForm").reset();document.getElementById("empFormTitle").textContent="Create Employee";refresh();
+};
+function renderEmpTable(){
+ const body=document.getElementById("empTable");body.innerHTML="";
+ db.employees.forEach(e=>{
+  const st=db.workStatus[e.id]==="work"?"Working":"Leave";
+  const dot=db.workStatus[e.id]==="work"?"#22c55e":"#f97316";
+  const tr=document.createElement("tr");
+  tr.innerHTML=`<td>${e.id}</td><td>${e.name}</td>
+    <td><span class="tag ${e.designation==="Caller"?"caller":e.designation==="Editor"?"editor":"owner"}">${e.designation}</span></td>
+    <td>${e.phone}</td><td>${e.email}</td><td>${e.password}</td>
+    <td><span class="dot" style="background:${dot}"></span>${st}</td>
+    <td><button class="btn-sm btnEdit">Edit</button> <button class="btn-sm btn-del btnDel">Del</button></td>`;
+  body.appendChild(tr);
+  tr.querySelector(".btnEdit").onclick=()=>{editEmpId=e.id;empFormTitle.textContent="Edit "+e.id;fName.value=e.name;fPhone.value=e.phone;fEmail.value=e.email;fAddr.value=e.address||"";fDesig.value=e.designation;fPass.value=e.password;};
+  tr.querySelector(".btnDel").onclick=()=>{if(!confirm("Delete "+e.id+" ?"))return;db.employees=db.employees.filter(x=>x.id!==e.id);db.leads.forEach(l=>{if(l.assignedTo===e.id)l.assignedTo="";});save();refresh();};
+ });
+}
+
+/* ===== LEADS / ASSIGN DATA ===== */
+document.getElementById("btnAddLead").onclick=()=>{
+ const name=prompt("Customer name"); if(!name)return;
+ const phone=prompt("Number"); const loc=prompt("Location");
+ const id="L"+(db.leads.length+1);
+const now=new Date().toISOString();
+db.leads.push({
+  id,
+  name,
+  phone,
+  location:loc,
+  assignedTo:"",
+  status:"",
+  feedback:[],
+  createdAt:now,
+  source:"manual"
+});
+save();refresh();
+};
+function renderLeadTable(){
+ const body=document.getElementById("leadTable");body.innerHTML="";
+
+ const empFilter=document.getElementById("assignEmpFilter")?.value||"";
+ const statusFilter=document.getElementById("assignStatusFilter")?.value||"";
+ const search=(document.getElementById("assignSearch")?.value||"").toLowerCase();
+
+ db.leads.forEach(l=>{
+  if(empFilter && l.assignedTo!==empFilter) return;
+  if(statusFilter && l.status!==statusFilter) return;
+  if(search){
+    const text=(l.name+" "+l.phone+" "+l.location).toLowerCase();
+    if(!text.includes(search)) return;
+  }
+  const emp=db.employees.find(e=>e.id===l.assignedTo);
+  const tr=document.createElement("tr");
+  const empOptions=["<option value=''>Unassigned</option>"].concat(db.employees.map(e=>`<option value="${e.id}" ${e.id===l.assignedTo?"selected":""}>${e.id}</option>`)).join("");
+
+  tr.innerHTML=`<td>${l.name}</td><td>${l.phone}</td><td>${l.location}</td>
+    <td><select class="selEmp">${empOptions}</select></td>
+    <td>${l.status||"-"}</td>
+    <td><button class="btn-sm btn-del btnDelLead">Delete</button></td>`;
+  body.appendChild(tr);
+  tr.querySelector(".selEmp").onchange=e=>{
+    l.assignedTo=e.target.value;save();refresh();
+  };
+  tr.querySelector(".btnDelLead").onclick=()=>{if(!confirm("Delete lead?"))return;db.leads=db.leads.filter(x=>x.id!==l.id);save();refresh();};
+ });
+}
+
+/* ===== ALL DATA TABLE ===== */
+function renderAllTable(){
+ const body=document.getElementById("allTable");body.innerHTML="";
+
+ const empFilter=document.getElementById("allEmpFilter")?.value||"";
+ const statusFilter=document.getElementById("allStatusFilter")?.value||"";
+ const search=(document.getElementById("allSearch")?.value||"").toLowerCase();
+
+ db.leads.forEach(l=>{
+  if(empFilter && l.assignedTo!==empFilter) return;
+  if(statusFilter && l.status!==statusFilter) return;
+  if(search){
+    const text=(l.name+" "+l.phone+" "+l.location).toLowerCase();
+    if(!text.includes(search)) return;
+  }
+  const emp=db.employees.find(e=>e.id===l.assignedTo);
+  const fb=(l.feedback||[]).map(f=>`• ${f.text} (${f.time})`).join("<br>")||"-";
+  const tr=document.createElement("tr");
+  tr.innerHTML=`<td>${l.name}</td><td>${l.phone}</td><td>${l.location}</td>
+    <td>${emp?emp.id+" - "+emp.name:"Unassigned"}</td>
+    <td>${l.status||"-"}</td><td>${fb}</td>`;
+  body.appendChild(tr);
+ });
+}
+
+/* ===== DAILY SUMMARY (ADMIN) ===== */
+function renderDailySummary(){
+ const input=document.getElementById("dailyDate");
+ if(!input) return;
+
+ let dateStr=input.value;
+ if(!dateStr){
+   const today=new Date().toISOString().slice(0,10);
+   input.value=today;
+   dateStr=today;
+ }
+
+ // Filter leads by createdAt date
+ const leadsForDay=db.leads.filter(l=>{
+   if(!l.createdAt) return false;
+   const d=new Date(l.createdAt).toISOString().slice(0,10);
+   return d===dateStr;
+ });
+
+ const uploaded=leadsForDay.length;
+ const assigned=leadsForDay.filter(l=>l.assignedTo).length;
+ const called=leadsForDay.filter(l=>l.status).length;
+
+ const cards=document.getElementById("dailyCards");
+ if(cards){
+   cards.innerHTML="";
+   const makeCard=(label,val)=>{
+     const div=document.createElement("div");
+     div.className="card";
+     div.innerHTML=`<div><div class="card-label">${label}</div><div class="card-val">${val}</div></div>`;
+     cards.appendChild(div);
+   };
+   makeCard("Leads Uploaded",uploaded);
+   makeCard("Leads Assigned",assigned);
+   makeCard("Calls Done (status updated)",called);
+ }
+
+ const tbody=document.getElementById("dailyTable");
+ if(tbody){
+   tbody.innerHTML="";
+   leadsForDay.forEach(l=>{
+     const emp=db.employees.find(e=>e.id===l.assignedTo);
+     const created=new Date(l.createdAt).toLocaleString();
+     const tr=document.createElement("tr");
+     tr.innerHTML=`<td>${l.name}</td><td>${l.phone}</td><td>${l.location}</td>
+       <td>${l.source||"-"}</td>
+       <td>${emp?emp.id+" - "+emp.name:"Unassigned"}</td>
+       <td>${l.status||"-"}</td>
+       <td>${created}</td>`;
+     tbody.appendChild(tr);
+   });
+ }
+}
+
+/* ===== EMPLOYEE: WORK & MY DATA ===== */
+document.getElementById("btnWork").onclick=()=>{
+ if(!currentUser||currentUser.type!=="emp")return;
+ const id=currentUser.id;
+ db.workStatus[id]=db.workStatus[id]==="work"?"leave":"work";
+ save();updateWorkToggle();renderEmpTable();
+};
+function updateWorkToggle(){
+ if(!currentUser||currentUser.type!=="emp")return;
+ const id=currentUser.id;const st=db.workStatus[id]==="work"?"Working":"On Leave";
+ const btn=document.getElementById("btnWork");btn.classList.toggle("active",st==="Working");
+ document.getElementById("workLabel").textContent=st;
+}
+function renderMyCardsAndTable(){
+ if(!currentUser||currentUser.type!=="emp")return;
+ const leads=db.leads.filter(l=>l.assignedTo===currentUser.id);
+ const counts=statusCounts(leads);
+ const c=document.getElementById("myCards");c.innerHTML="";
+ [["Total","Total"],["Connected","Connected"],["Interested","Interested"],["Not Connected","Not Connected"],["Call Back","Call Back"],["Invalid","Invalid"]]
+ .forEach(([label,key])=>{
+  const d=document.createElement("div");d.className="card";
+  d.innerHTML=`<div><div class="card-label">${label}</div><div class="card-val">${counts[key]||0}</div></div>`;
+  c.appendChild(d);
+ });
+ const body=document.getElementById("myTable");body.innerHTML="";
+ const statuses=["","Connected","Interested","Not-Interested","Call Back","Not Connected","Invalid"];
+ leads.forEach(l=>{
+  const tr=document.createElement("tr");
+  const statusOptions=statuses.map(s=>`<option value="${s}" ${s===l.status?"selected":""}>${s||"Select"}</option>`).join("");
+  tr.innerHTML=`<td>${l.name}</td><td>${l.phone}</td><td>${l.location}</td>
+    <td><button class="btn-sm">Call</button></td>
+    <td><button class="btn-sm">WA</button></td>
+    <td><select class="selStatus">${statusOptions}</select></td>
+    <td><button class="btn-sm">Add</button></td>`;
+  body.appendChild(tr);
+  tr.children[3].firstChild.onclick=()=>{window.open("tel:"+l.phone,"_self");};
+  tr.children[4].firstChild.onclick=()=>{window.open("https://wa.me/"+l.phone,"_blank");};
+  tr.querySelector(".selStatus").onchange=e=>{
+    l.status=e.target.value;save();refresh();
+  };
+  tr.children[6].firstChild.onclick=()=>{
+    const text=prompt("Feedback (max 3)");
+    if(!text)return;
+    l.feedback=l.feedback||[];
+    if(l.feedback.length>=3){toast("Max 3 feedback per lead");return;}
+    l.feedback.push({text, time:new Date().toLocaleString()});
+    save();refresh();
+  };
+ });
+}
+
+/* ===== REFRESH ALL UI ===== */
+function refresh(){
+ refreshEmpDropdowns();
+ renderDash();
+ renderEmpTable();
+ renderLeadTable();
+ renderAllTable();
+ renderDailySummary();
+ renderMyCardsAndTable();
+ updateWorkToggle();
+}
+
+/* ===== FILTER LISTENERS (ASSIGN & ALL DATA) ===== */
+document.getElementById("assignEmpFilter")?.addEventListener("change",renderLeadTable);
+document.getElementById("assignStatusFilter")?.addEventListener("change",renderLeadTable);
+document.getElementById("assignSearch")?.addEventListener("input",renderLeadTable);
+
+document.getElementById("allEmpFilter")?.addEventListener("change",renderAllTable);
+document.getElementById("allStatusFilter")?.addEventListener("change",renderAllTable);
+document.getElementById("allSearch")?.addEventListener("input",renderAllTable);
+
+// Download only rows with feedback, respecting current filters
+document.getElementById("btnDownloadFeedback")?.addEventListener("click",()=>{
+ const empFilter=document.getElementById("allEmpFilter")?.value||"";
+ const statusFilter=document.getElementById("allStatusFilter")?.value||"";
+ const search=(document.getElementById("allSearch")?.value||"").toLowerCase();
+
+ const rows=["Name,Number,Location,AssignedTo,Status,Feedback"]; // CSV header
+ db.leads.forEach(l=>{
+  if(!l.feedback || !l.feedback.length) return;
+  if(empFilter && l.assignedTo!==empFilter) return;
+  if(statusFilter && l.status!==statusFilter) return;
+  if(search){
+    const text=(l.name+" "+l.phone+" "+l.location).toLowerCase();
+    if(!text.includes(search)) return;
+  }
+  const emp=db.employees.find(e=>e.id===l.assignedTo);
+  const assigned=emp?emp.id+"-"+emp.name:"Unassigned";
+  const fbText=(l.feedback||[]).map(f=>`${f.text} (${f.time})`).join(" | ");
+  // Escape double quotes
+  const safe=v=>('"'+String(v).replace(/"/g,'""')+'"');
+  rows.push([
+    safe(l.name),
+    safe(l.phone),
+    safe(l.location),
+    safe(assigned),
+    safe(l.status||""),
+    safe(fbText)
+  ].join(","));
+ });
+
+ if(rows.length===1){toast("No feedback data in current filter");return;}
+ const csv=rows.join("\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="estatecrm-feedback.csv";a.click();
+ URL.revokeObjectURL(url);
+});
+
+/* ===== BULK UPLOAD (CSV) ===== */
+const btnDownloadTemplate=document.getElementById("btnDownloadTemplate");
+const btnUploadCsv=document.getElementById("btnUploadCsv");
+const bulkFile=document.getElementById("bulkFile");
+
+if(btnDownloadTemplate){
+ btnDownloadTemplate.addEventListener("click",()=>{
+  const csv="Name,Number,Location\nJohn Doe,9876543210,Chennai\n";
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download="estatecrm-template.csv";a.click();
+  URL.revokeObjectURL(url);
+ });
+}
+
+if(btnUploadCsv){
+ btnUploadCsv.addEventListener("click",()=>{
+  if(!bulkFile || !bulkFile.files || !bulkFile.files[0]){toast("Choose CSV file");return;}
+  const file=bulkFile.files[0];
+  const reader=new FileReader();
+  reader.onload=e=>{
+   const text=e.target.result;
+   const lines=text.split(/\r?\n/).filter(l=>l.trim());
+   if(lines.length<2){toast("CSV has no data");return;}
+   const header=lines[0].split(",");
+   const nameIdx=header.findIndex(h=>h.trim().toLowerCase()==="name");
+   const numIdx=header.findIndex(h=>h.trim().toLowerCase()==="number");
+   const locIdx=header.findIndex(h=>h.trim().toLowerCase()==="location");
+   if(nameIdx===-1||numIdx===-1||locIdx===-1){toast("Header must be Name, Number, Location");return;}
+   let count=0;
+   for(let i=1;i<lines.length;i++){
+    const cols=lines[i].split(",");
+    if(!cols[nameIdx])continue;
+    const name=cols[nameIdx].trim();
+    const phone=(cols[numIdx]||"").trim();
+    const loc=(cols[locIdx]||"").trim();
+    const id="L"+(db.leads.length+1);
+const now=new Date().toISOString();
+db.leads.push({
+  id,
+  name,
+  phone,
+  location:loc,
+  assignedTo:"",
+  status:"",
+  feedback:[],
+  createdAt:now,
+  source:"bulk"
+});
+count++;
+   }
+   save();
+   refresh();
+   toast("Imported "+count+" leads");
+  };
+  reader.readAsText(file);
+ });
+}
+
+refresh(); // initial (for admin if you log in later)
+</script>
+
+</body>
+</html>
